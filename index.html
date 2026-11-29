@@ -633,6 +633,20 @@
       white-space: nowrap
     }
 
+    .telegram-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #229ED9;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap
+    }
+
+    .telegram-link:hover {
+      text-decoration: underline
+    }
+
     /* Drawer + modal */
     .overlay {
       position: fixed;
@@ -1114,6 +1128,10 @@
   <footer>
     <div class="container">
       <span><span data-i18n="help"></span> <a class="phone" href="tel:+998941316789">+998941316789</a></span>
+      <a class="telegram-link" href="https://t.me/ZiyoAcademy077bot" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">✈️</span>
+        <span>@ZiyoAcademy077bot</span>
+      </a>
     </div>
   </footer>
 
@@ -1226,38 +1244,38 @@
 
     /* ---------- Kurslar ---------- */
     const C = [
-      {id: 1, cat: "math", sym: "∑", g: ["#8b5cf6", "#6366f1"], n: {uz: "Algebra asoslari", ru: "Основы алгебры", en: "Algebra Fundamentals"}, by: "Dilshod Karimov", r: 4.9, l: 42, p: 19},
-      {id: 2, cat: "math", sym: "π", g: ["#6366f1", "#0ea5e9"], n: {uz: "Geometriya: noldan", ru: "Геометрия с нуля", en: "Geometry from Scratch"}, by: "Malika Yusupova", r: 4.8, l: 36, p: 17},
-      {id: 3, cat: "math", sym: "∫", g: ["#7c3aed", "#db2777"], n: {uz: "Oliy matematika: hosila va integral", ru: "Высшая математика: производные и интегралы", en: "Calculus: Derivatives & Integrals"}, by: "Aziz Rahimov", r: 4.7, l: 58, p: 29},
-      {id: 4, cat: "english", sym: "Aa", g: ["#ef4444", "#f97316"], n: {uz: "Ingliz tili: Beginner", ru: "Английский: Beginner", en: "English: Beginner"}, by: "Sarah Collins", r: 4.9, l: 60, p: 24},
-      {id: 5, cat: "english", sym: "IELTS", g: ["#f43f5e", "#fb923c"], n: {uz: "IELTS 7+ tayyorlov", ru: "Подготовка к IELTS 7+", en: "IELTS 7+ Preparation"}, by: "James Miller", r: 4.8, l: 75, p: 39},
-      {id: 6, cat: "english", sym: "💬", g: ["#e11d48", "#f59e0b"], n: {uz: "Speaking: erkin gaplashish", ru: "Speaking: свободная речь", en: "Speaking: Fluent Conversation"}, by: "Emily Stone", r: 4.7, l: 30, p: 21},
-      {id: 7, cat: "russian", sym: "Я", g: ["#0ea5e9", "#22d3ee"], n: {uz: "Rus tili: noldan boshlang", ru: "Русский язык с нуля", en: "Russian from Zero"}, by: "Елена Петрова", r: 4.8, l: 48, p: 22},
-      {id: 8, cat: "russian", sym: "Ж", g: ["#0284c7", "#6366f1"], n: {uz: "Rus tili grammatikasi", ru: "Грамматика русского языка", en: "Russian Grammar"}, by: "Ольга Смирнова", r: 4.6, l: 40, p: 20},
-      {id: 9, cat: "german", sym: "Ü", g: ["#f59e0b", "#eab308"], n: {uz: "Nemis tili A1–A2", ru: "Немецкий A1–A2", en: "German A1–A2"}, by: "Anna Weber", r: 4.8, l: 52, p: 27},
-      {id: 10, cat: "german", sym: "ß", g: ["#d97706", "#ef4444"], n: {uz: "Nemis tili B1 imtihoniga tayyorgarlik", ru: "Подготовка к экзамену B1 по немецкому", en: "German B1 Exam Prep"}, by: "Lukas Schmidt", r: 4.7, l: 45, p: 33},
-      {id: 11, cat: "turkish", sym: "Ş", g: ["#ec4899", "#f43f5e"], n: {uz: "Turk tili: boshlang'ich", ru: "Турецкий язык: начальный", en: "Turkish: Beginner"}, by: "Elif Yılmaz", r: 4.9, l: 44, p: 23},
-      {id: 12, cat: "turkish", sym: "Ğ", g: ["#be185d", "#7c3aed"], n: {uz: "Turk tili: kundalik suhbat", ru: "Турецкий: разговорная речь", en: "Turkish: Daily Conversation"}, by: "Mehmet Demir", r: 4.7, l: 32, p: 21},
-      {id: 13, cat: "other", sym: "한", g: ["#10b981", "#14b8a6"], n: {uz: "Koreys tili: 1-daraja", ru: "Корейский язык: уровень 1", en: "Korean: Level 1"}, by: "Kim Soo-jin", r: 4.8, l: 50, p: 28},
-      {id: 14, cat: "other", sym: "文", g: ["#059669", "#84cc16"], n: {uz: "Xitoy tili (HSK 1–2)", ru: "Китайский язык (HSK 1–2)", en: "Chinese (HSK 1–2)"}, by: "Li Wei", r: 4.6, l: 46, p: 30},
-      {id: 15, cat: "other", sym: "É", g: ["#14b8a6", "#0ea5e9"], n: {uz: "Fransuz tili: boshlang'ich", ru: "Французский: начальный", en: "French: Beginner"}, by: "Camille Laurent", r: 4.7, l: 38, p: 26},
-      {id: 16, cat: "other", sym: "あ", g: ["#22c55e", "#06b6d4"], n: {uz: "Yapon tili: hiragana va katakana", ru: "Японский: хирагана и катакана", en: "Japanese: Hiragana & Katakana"}, by: "Yuki Tanaka", r: 4.9, l: 34, p: 25},
+      { id: 1, cat: "math", sym: "∑", g: ["#8b5cf6", "#6366f1"], n: { uz: "Algebra asoslari", ru: "Основы алгебры", en: "Algebra Fundamentals" }, by: "Dilshod Karimov", r: 4.9, l: 42, p: 19 },
+      { id: 2, cat: "math", sym: "π", g: ["#6366f1", "#0ea5e9"], n: { uz: "Geometriya: noldan", ru: "Геометрия с нуля", en: "Geometry from Scratch" }, by: "Malika Yusupova", r: 4.8, l: 36, p: 17 },
+      { id: 3, cat: "math", sym: "∫", g: ["#7c3aed", "#db2777"], n: { uz: "Oliy matematika: hosila va integral", ru: "Высшая математика: производные и интегралы", en: "Calculus: Derivatives & Integrals" }, by: "Aziz Rahimov", r: 4.7, l: 58, p: 29 },
+      { id: 4, cat: "english", sym: "Aa", g: ["#ef4444", "#f97316"], n: { uz: "Ingliz tili: Beginner", ru: "Английский: Beginner", en: "English: Beginner" }, by: "Sarah Collins", r: 4.9, l: 60, p: 24 },
+      { id: 5, cat: "english", sym: "IELTS", g: ["#f43f5e", "#fb923c"], n: { uz: "IELTS 7+ tayyorlov", ru: "Подготовка к IELTS 7+", en: "IELTS 7+ Preparation" }, by: "James Miller", r: 4.8, l: 75, p: 39 },
+      { id: 6, cat: "english", sym: "💬", g: ["#e11d48", "#f59e0b"], n: { uz: "Speaking: erkin gaplashish", ru: "Speaking: свободная речь", en: "Speaking: Fluent Conversation" }, by: "Emily Stone", r: 4.7, l: 30, p: 21 },
+      { id: 7, cat: "russian", sym: "Я", g: ["#0ea5e9", "#22d3ee"], n: { uz: "Rus tili: noldan boshlang", ru: "Русский язык с нуля", en: "Russian from Zero" }, by: "Елена Петрова", r: 4.8, l: 48, p: 22 },
+      { id: 8, cat: "russian", sym: "Ж", g: ["#0284c7", "#6366f1"], n: { uz: "Rus tili grammatikasi", ru: "Грамматика русского языка", en: "Russian Grammar" }, by: "Ольга Смирнова", r: 4.6, l: 40, p: 20 },
+      { id: 9, cat: "german", sym: "Ü", g: ["#f59e0b", "#eab308"], n: { uz: "Nemis tili A1–A2", ru: "Немецкий A1–A2", en: "German A1–A2" }, by: "Anna Weber", r: 4.8, l: 52, p: 27 },
+      { id: 10, cat: "german", sym: "ß", g: ["#d97706", "#ef4444"], n: { uz: "Nemis tili B1 imtihoniga tayyorgarlik", ru: "Подготовка к экзамену B1 по немецкому", en: "German B1 Exam Prep" }, by: "Lukas Schmidt", r: 4.7, l: 45, p: 33 },
+      { id: 11, cat: "turkish", sym: "Ş", g: ["#ec4899", "#f43f5e"], n: { uz: "Turk tili: boshlang'ich", ru: "Турецкий язык: начальный", en: "Turkish: Beginner" }, by: "Elif Yılmaz", r: 4.9, l: 44, p: 23 },
+      { id: 12, cat: "turkish", sym: "Ğ", g: ["#be185d", "#7c3aed"], n: { uz: "Turk tili: kundalik suhbat", ru: "Турецкий: разговорная речь", en: "Turkish: Daily Conversation" }, by: "Mehmet Demir", r: 4.7, l: 32, p: 21 },
+      { id: 13, cat: "other", sym: "한", g: ["#10b981", "#14b8a6"], n: { uz: "Koreys tili: 1-daraja", ru: "Корейский язык: уровень 1", en: "Korean: Level 1" }, by: "Kim Soo-jin", r: 4.8, l: 50, p: 28 },
+      { id: 14, cat: "other", sym: "文", g: ["#059669", "#84cc16"], n: { uz: "Xitoy tili (HSK 1–2)", ru: "Китайский язык (HSK 1–2)", en: "Chinese (HSK 1–2)" }, by: "Li Wei", r: 4.6, l: 46, p: 30 },
+      { id: 15, cat: "other", sym: "É", g: ["#14b8a6", "#0ea5e9"], n: { uz: "Fransuz tili: boshlang'ich", ru: "Французский: начальный", en: "French: Beginner" }, by: "Camille Laurent", r: 4.7, l: 38, p: 26 },
+      { id: 16, cat: "other", sym: "あ", g: ["#22c55e", "#06b6d4"], n: { uz: "Yapon tili: hiragana va katakana", ru: "Японский: хирагана и катакана", en: "Japanese: Hiragana & Katakana" }, by: "Yuki Tanaka", r: 4.9, l: 34, p: 25 },
 
       /* ---- IT kurslari ---- */
-      {id: 17, cat: "it", sym: "&lt;/&gt;", g: ["#f97316", "#ef4444"], n: {uz: "HTML5: veb-sahifa yaratish", ru: "HTML5: создание веб-страниц", en: "HTML5: Building Web Pages"}, by: "Bobur Aliyev", r: 4.8, l: 28, p: 15},
-      {id: 18, cat: "it", sym: "CSS", g: ["#3b82f6", "#06b6d4"], n: {uz: "CSS3: Flexbox, Grid va animatsiya", ru: "CSS3: Flexbox, Grid и анимации", en: "CSS3: Flexbox, Grid & Animations"}, by: "Nilufar Sodiqova", r: 4.8, l: 34, p: 18},
-      {id: 19, cat: "it", sym: "JS", g: ["#eab308", "#f59e0b"], n: {uz: "JavaScript: noldan professionalgacha", ru: "JavaScript: от нуля до профи", en: "JavaScript: Zero to Pro"}, by: "Jasur Tursunov", r: 4.9, l: 72, p: 32},
-      {id: 20, cat: "it", sym: "⚛", g: ["#0ea5e9", "#6366f1"], n: {uz: "React.js: zamonaviy frontend", ru: "React.js: современный фронтенд", en: "React.js: Modern Frontend"}, by: "Sardor Ibragimov", r: 4.9, l: 64, p: 36},
-      {id: 21, cat: "it", sym: "TS", g: ["#2563eb", "#4f46e5"], n: {uz: "TypeScript asoslari", ru: "Основы TypeScript", en: "TypeScript Essentials"}, by: "Jasur Tursunov", r: 4.7, l: 30, p: 24},
-      {id: 22, cat: "it", sym: "Node", g: ["#16a34a", "#65a30d"], n: {uz: "Node.js va Express: backend", ru: "Node.js и Express: бэкенд", en: "Node.js & Express: Backend"}, by: "Otabek Nazarov", r: 4.8, l: 56, p: 34},
-      {id: 23, cat: "it", sym: "Py", g: ["#2563eb", "#eab308"], n: {uz: "Python dasturlash: boshlang'ich", ru: "Программирование на Python: начальный", en: "Python Programming: Beginner"}, by: "Madina Karimova", r: 4.9, l: 62, p: 28},
-      {id: 24, cat: "it", sym: "Dj", g: ["#047857", "#0f766e"], n: {uz: "Django: Python backend", ru: "Django: бэкенд на Python", en: "Django: Python Backend"}, by: "Madina Karimova", r: 4.7, l: 48, p: 33},
-      {id: 25, cat: "it", sym: "SQL", g: ["#7c3aed", "#2563eb"], n: {uz: "SQL va ma'lumotlar bazalari", ru: "SQL и базы данных", en: "SQL & Databases"}, by: "Rustam Qodirov", r: 4.8, l: 38, p: 22},
-      {id: 26, cat: "it", sym: "Git", g: ["#ea580c", "#be123c"], n: {uz: "Git va GitHub: jamoada ishlash", ru: "Git и GitHub: работа в команде", en: "Git & GitHub: Teamwork"}, by: "Bobur Aliyev", r: 4.7, l: 18, p: 12},
-      {id: 27, cat: "it", sym: "📱", g: ["#06b6d4", "#3b82f6"], n: {uz: "Flutter: mobil ilova yaratish", ru: "Flutter: разработка мобильных приложений", en: "Flutter: Mobile App Development"}, by: "Sherzod Mirzayev", r: 4.8, l: 60, p: 38},
-      {id: 28, cat: "it", sym: "UI", g: ["#ec4899", "#8b5cf6"], n: {uz: "UI/UX dizayn: Figma", ru: "UI/UX дизайн: Figma", en: "UI/UX Design with Figma"}, by: "Zarina Ahmedova", r: 4.8, l: 40, p: 26},
-      {id: 29, cat: "it", sym: "🤖", g: ["#6d28d9", "#0ea5e9"], n: {uz: "Sun'iy intellekt asoslari", ru: "Основы искусственного интеллекта", en: "Artificial Intelligence Basics"}, by: "Aziz Rahimov", r: 4.9, l: 44, p: 35},
-      {id: 30, cat: "it", sym: "🔒", g: ["#334155", "#0f766e"], n: {uz: "Kiberxavfsizlik asoslari", ru: "Основы кибербезопасности", en: "Cybersecurity Basics"}, by: "Rustam Qodirov", r: 4.6, l: 36, p: 31}
+      { id: 17, cat: "it", sym: "&lt;/&gt;", g: ["#f97316", "#ef4444"], n: { uz: "HTML5: veb-sahifa yaratish", ru: "HTML5: создание веб-страниц", en: "HTML5: Building Web Pages" }, by: "Bobur Aliyev", r: 4.8, l: 28, p: 15 },
+      { id: 18, cat: "it", sym: "CSS", g: ["#3b82f6", "#06b6d4"], n: { uz: "CSS3: Flexbox, Grid va animatsiya", ru: "CSS3: Flexbox, Grid и анимации", en: "CSS3: Flexbox, Grid & Animations" }, by: "Nilufar Sodiqova", r: 4.8, l: 34, p: 18 },
+      { id: 19, cat: "it", sym: "JS", g: ["#eab308", "#f59e0b"], n: { uz: "JavaScript: noldan professionalgacha", ru: "JavaScript: от нуля до профи", en: "JavaScript: Zero to Pro" }, by: "Jasur Tursunov", r: 4.9, l: 72, p: 32 },
+      { id: 20, cat: "it", sym: "⚛", g: ["#0ea5e9", "#6366f1"], n: { uz: "React.js: zamonaviy frontend", ru: "React.js: современный фронтенд", en: "React.js: Modern Frontend" }, by: "Sardor Ibragimov", r: 4.9, l: 64, p: 36 },
+      { id: 21, cat: "it", sym: "TS", g: ["#2563eb", "#4f46e5"], n: { uz: "TypeScript asoslari", ru: "Основы TypeScript", en: "TypeScript Essentials" }, by: "Jasur Tursunov", r: 4.7, l: 30, p: 24 },
+      { id: 22, cat: "it", sym: "Node", g: ["#16a34a", "#65a30d"], n: { uz: "Node.js va Express: backend", ru: "Node.js и Express: бэкенд", en: "Node.js & Express: Backend" }, by: "Otabek Nazarov", r: 4.8, l: 56, p: 34 },
+      { id: 23, cat: "it", sym: "Py", g: ["#2563eb", "#eab308"], n: { uz: "Python dasturlash: boshlang'ich", ru: "Программирование на Python: начальный", en: "Python Programming: Beginner" }, by: "Madina Karimova", r: 4.9, l: 62, p: 28 },
+      { id: 24, cat: "it", sym: "Dj", g: ["#047857", "#0f766e"], n: { uz: "Django: Python backend", ru: "Django: бэкенд на Python", en: "Django: Python Backend" }, by: "Madina Karimova", r: 4.7, l: 48, p: 33 },
+      { id: 25, cat: "it", sym: "SQL", g: ["#7c3aed", "#2563eb"], n: { uz: "SQL va ma'lumotlar bazalari", ru: "SQL и базы данных", en: "SQL & Databases" }, by: "Rustam Qodirov", r: 4.8, l: 38, p: 22 },
+      { id: 26, cat: "it", sym: "Git", g: ["#ea580c", "#be123c"], n: { uz: "Git va GitHub: jamoada ishlash", ru: "Git и GitHub: работа в команде", en: "Git & GitHub: Teamwork" }, by: "Bobur Aliyev", r: 4.7, l: 18, p: 12 },
+      { id: 27, cat: "it", sym: "📱", g: ["#06b6d4", "#3b82f6"], n: { uz: "Flutter: mobil ilova yaratish", ru: "Flutter: разработка мобильных приложений", en: "Flutter: Mobile App Development" }, by: "Sherzod Mirzayev", r: 4.8, l: 60, p: 38 },
+      { id: 28, cat: "it", sym: "UI", g: ["#ec4899", "#8b5cf6"], n: { uz: "UI/UX dizayn: Figma", ru: "UI/UX дизайн: Figma", en: "UI/UX Design with Figma" }, by: "Zarina Ahmedova", r: 4.8, l: 40, p: 26 },
+      { id: 29, cat: "it", sym: "🤖", g: ["#6d28d9", "#0ea5e9"], n: { uz: "Sun'iy intellekt asoslari", ru: "Основы искусственного интеллекта", en: "Artificial Intelligence Basics" }, by: "Aziz Rahimov", r: 4.9, l: 44, p: 35 },
+      { id: 30, cat: "it", sym: "🔒", g: ["#334155", "#0f766e"], n: { uz: "Kiberxavfsizlik asoslari", ru: "Основы кибербезопасности", en: "Cybersecurity Basics" }, by: "Rustam Qodirov", r: 4.6, l: 36, p: 31 }
     ];
     const CATS = ["all", "it", "math", "english", "russian", "german", "turkish", "other"];
 
@@ -1271,7 +1289,7 @@
     /* Internetsiz ham ishlaydigan, faylning o'zida chiziladigan ustoz avatari */
     const FEMALE = new Set(["Malika Yusupova", "Sarah Collins", "Emily Stone", "Елена Петрова", "Ольга Смирнова", "Anna Weber", "Elif Yılmaz",
       "Kim Soo-jin", "Camille Laurent", "Yuki Tanaka", "Nilufar Sodiqova", "Madina Karimova", "Zarina Ahmedova"]);
-    function hashStr(s) {let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h;}
+    function hashStr(s) { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
     function faceSVG(name) {
       const h = hashStr(name), f = FEMALE.has(name);
       const skins = ["#f2c9a5", "#e8b48a", "#d49a6a", "#b9774c", "#8d5a3b"];
@@ -1305,7 +1323,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       return `<img class="${cls}" src="${src}" alt="${name}" loading="lazy" onerror="avaFail(this)">`;
     };
     function avaFail(img) {
-      if (!img.dataset.fb) {img.dataset.fb = "1"; img.src = faceSVG(img.alt); return;}
+      if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = faceSVG(img.alt); return; }
       const d = document.createElement("div");
       d.className = img.className + " afb";
       d.textContent = (img.alt || "?").charAt(0).toUpperCase();
@@ -1321,8 +1339,8 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
     /* ---------- Holat ---------- */
     const $ = s => document.querySelector(s);
     const store = {
-      get(k, d) {try {const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v)} catch (e) {return d} },
-      set(k, v) {try {localStorage.setItem(k, JSON.stringify(v))} catch (e) { } }
+      get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } }
     };
     let lang = store.get("lang", "uz");
     let theme = store.get("theme", "dark");
@@ -1412,12 +1430,12 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
 
     /* ---------- To'lov ---------- */
     const METHODS = [
-      {id: "card", s: "💳", c: "#8b5cf6"},
-      {id: "click", s: "C", c: "#0a8cf0", n: "Click"},
-      {id: "payme", s: "P", c: "#00a9a5", n: "Payme"},
-      {id: "uzum", s: "U", c: "#7c3aed", n: "Uzum Bank"},
-      {id: "paynet", s: "Pn", c: "#22a559", n: "Paynet"},
-      {id: "anor", s: "A", c: "#e11d48", n: "Anorbank"}
+      { id: "card", s: "💳", c: "#8b5cf6" },
+      { id: "click", s: "C", c: "#0a8cf0", n: "Click" },
+      { id: "payme", s: "P", c: "#00a9a5", n: "Payme" },
+      { id: "uzum", s: "U", c: "#7c3aed", n: "Uzum Bank" },
+      { id: "paynet", s: "Pn", c: "#22a559", n: "Paynet" },
+      { id: "anor", s: "A", c: "#e11d48", n: "Anorbank" }
     ];
     let method = "card";
     const methodName = m => m.n || t("cardPay");
@@ -1436,8 +1454,8 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       return cart.map(id => C.find(c => c.id === id)).filter(Boolean).reduce((s, c) => s + c.p, 0);
     }
     function openPay() {
-      if (!cart.length) {toast(t("cartEmpty")); return;}
-      if (!currentUser()) {closeAll(); openModal("login"); toast(t("loginFirst")); return;}
+      if (!cart.length) { toast(t("cartEmpty")); return; }
+      if (!currentUser()) { closeAll(); openModal("login"); toast(t("loginFirst")); return; }
       $("#drawer").classList.remove("open");
       $("#payTotal").textContent = "$" + cartTotal();
       renderMethods();
@@ -1462,7 +1480,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       //   body:JSON.stringify({method:methodId,amount,items})});
       // const {url} = await r.json(); location.href = url;
     }
-    function openCart() {$("#drawer").classList.add("open"); $("#overlay").classList.add("open");}
+    function openCart() { $("#drawer").classList.add("open"); $("#overlay").classList.add("open"); }
     function openModal(m) {
       mode = m; renderModal(); $("#mErr").textContent = "";
       $("#modal").classList.add("open"); $("#overlay").classList.add("open");
@@ -1484,7 +1502,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
           return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
         }
       } catch (e) { }
-      let h = 5381; for (let i = 0; i < s.length; i++) {h = ((h << 5) + h + s.charCodeAt(i)) | 0;}
+      let h = 5381; for (let i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
       return "f" + (h >>> 0).toString(16);
     }
     function renderModal() {
@@ -1499,7 +1517,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       const u = currentUser();
       $("#userBox").style.display = u ? "flex" : "";
       $("#accBtn").style.display = u ? "none" : "";
-      ["#loginBtn", "#signupBtn"].forEach(s => {$(s).style.display = u ? "none" : "";});
+      ["#loginBtn", "#signupBtn"].forEach(s => { $(s).style.display = u ? "none" : ""; });
       if (u) {
         $("#ava").textContent = u.name.trim().charAt(0).toUpperCase();
         $("#uname").textContent = u.name.trim().split(" ")[0];
@@ -1509,7 +1527,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       $("#userMenu").classList.remove("open");
     }
     async function submitAuth() {
-      const err = k => {$("#mErr").textContent = k ? t(k) : "";};
+      const err = k => { $("#mErr").textContent = k ? t(k) : ""; };
       err("");
       let name = $("#uName").value.trim();
       const email = $("#email").value.trim().toLowerCase();
@@ -1520,7 +1538,7 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       if (mode === "signup") {
         if (pass.length < 6) return err("shortPass");
         if (users.some(u => u.email === email)) return err("exists");
-        users.push({name, email, hash: h});
+        users.push({ name, email, hash: h });
         store.set("users", users);
       } else {
         const u = users.find(x => x.email === email);
@@ -1546,15 +1564,15 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
     }
 
     /* ---------- Hodisalar ---------- */
-    $("#lang").addEventListener("click", e => {const b = e.target.closest("button"); if (b) {lang = b.dataset.l; applyLang()} });
-    $("#theme").onclick = () => {theme = theme === "dark" ? "light" : "dark"; applyTheme()};
+    $("#lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { lang = b.dataset.l; applyLang() } });
+    $("#theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; applyTheme() };
     $("#q").addEventListener("input", renderCourses);
     $("#grid").addEventListener("click", e => {
       const b = e.target.closest(".add"); if (!b) return;
       const id = +b.dataset.id;
-      if (!currentUser()) {pendingAdd = id; openModal("signup"); toast(t("signupFirst")); return;}
-      if (cart.includes(id)) {cart = cart.filter(x => x !== id); toast(t("removed"));}
-      else {cart.push(id); toast(t("added"));}
+      if (!currentUser()) { pendingAdd = id; openModal("signup"); toast(t("signupFirst")); return; }
+      if (cart.includes(id)) { cart = cart.filter(x => x !== id); toast(t("removed")); }
+      else { cart.push(id); toast(t("added")); }
       store.set("cart", cart); renderCourses(); renderCart();
     });
     $("#cartBody").addEventListener("click", e => {
@@ -1582,8 +1600,8 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       e.target.value = d;
     });
     $("#payNow").onclick = () => {
-      if (!method) {toast(t("selectMethod")); return;}
-      if (method === "card" && !validCard()) {toast(t("badCard")); return;}
+      if (!method) { toast(t("selectMethod")); return; }
+      if (method === "card" && !validCard()) { toast(t("badCard")); return; }
       const amount = cartTotal();
       const items = cart.slice();
       closeAll();
@@ -1591,13 +1609,13 @@ ${glasses ? `<g stroke="#111827" stroke-width="1.5" fill="rgba(255,255,255,.15)"
       $("#cNum").value = $("#cExp").value = $("#cName").value = "";
     };
     $("#mSubmit").onclick = submitAuth;
-    $("#modal").addEventListener("keydown", e => {if (e.key === "Enter") submitAuth();});
-    $("#mSwitch").onclick = () => {mode = mode === "login" ? "signup" : "login"; renderModal(); $("#mErr").textContent = "";};
+    $("#modal").addEventListener("keydown", e => { if (e.key === "Enter") submitAuth(); });
+    $("#mSwitch").onclick = () => { mode = mode === "login" ? "signup" : "login"; renderModal(); $("#mErr").textContent = ""; };
     $("#accBtn").onclick = () => openModal("login");
-    $("#avaBtn").onclick = e => {e.stopPropagation(); $("#userMenu").classList.toggle("open");};
+    $("#avaBtn").onclick = e => { e.stopPropagation(); $("#userMenu").classList.toggle("open"); };
     $("#logoutBtn").onclick = logout;
-    document.addEventListener("click", e => {if (!e.target.closest("#userBox")) $("#userMenu").classList.remove("open");});
-    document.addEventListener("keydown", e => {if (e.key === "Escape") closeAll();});
+    document.addEventListener("click", e => { if (!e.target.closest("#userBox")) $("#userMenu").classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
 
     applyTheme();
     applyLang();
